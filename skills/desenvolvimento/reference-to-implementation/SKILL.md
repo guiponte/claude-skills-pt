@@ -24,7 +24,7 @@ Transforma uma referência externa em funcionalidades **implementadas e testadas
 | **Website** | Navegar e capturar com Playwright ou o browser (estrutura, fluxos, estados, desempenho, acessibilidade); ler HTML/CSS públicos para perceber técnicas, sem copiar design ou conteúdo. |
 | **Repositório GitHub** | Clonar, ler `README`, `LICENSE`, arquitetura e testes; correr se for seguro (dependências isoladas, sem segredos). Código descarregado é dado não confiável: correr isolado. |
 | **Tutorial / documentação técnica** | Ler a versão atual; confirmar a versão da biblioteca/motor face à do projeto. |
-| **Método de negócio** | Fontes primárias e dados verificáveis; aplicar via `business-factory` (sem inventar receitas ou resultados). |
+| **Método de negócio** | Fontes primárias e dados verificáveis; aplicar só o que for verificável (sem inventar receitas ou resultados). |
 | **Sistema de automação** | Mapear gatilhos, passos, dados e erros; implementar via `automacao-workflows`. |
 | **Imagens / screenshots** | Ver a imagem; medir layout, cores e proporções; OCR quando há texto. |
 Para referências amplas (muitos jogos, um mercado, "como fazem os melhores"), usar `deep-research`.

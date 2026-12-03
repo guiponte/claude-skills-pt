@@ -1,6 +1,6 @@
 ---
 name: "factory-orchestration"
-description: "Coordena qualquer tarefa com vários passos (código, jogos, apps, sites, negócio, marketing), da oportunidade ao lançamento: escolhe as skills certas sem duplicar, gere contexto e tokens, e só pede aprovação para gastos, pagamentos, publicações, credenciais e ações irreversíveis."
+description: "Coordena tarefas com vários passos (código, jogos, apps, sites, negócio, marketing), da oportunidade ao lançamento, usando as skills da coleção claude-skills-pt: sabe qual usar em cada fase, sem duplicar, gere contexto e só pede aprovação para gastos, publicações, credenciais e ações irreversíveis. Para um método geral que funciona com quaisquer skills, usar orquestracao-tarefas."
 ---
 
 # Factory Orchestration
@@ -8,41 +8,43 @@ description: "Coordena qualquer tarefa com vários passos (código, jogos, apps,
 Coordenador de tudo o que tem vários passos. Funciona como uma linha de produção: **classificar → planear → implementar → depurar → verificar → fechar**, chamando em cada fase as skills certas e só essas. Não saltes etapas.
 
 ## 1. Onde corre
-- **Claude Code com os agentes Factory disponíveis** → usa-os. Cada um tem um papel fixo:
+Versão específica para a coleção **claude-skills-pt**: o encaminhamento (secção 4) aponta para as skills desta coleção. Para um método que não depende de skills concretas, usa `orquestracao-tarefas`.
 
-| Agente | Modelo | Modo | Papel |
-|---|---|---|---|
-| factory-classifier | Haiku 5.5 | Always ask · Low | Triagem rápida e barata |
-| factory-planner | Opus 5.5 | Plan mode · High | Plano, sem editar ficheiros |
-| factory-implementer | Sonnet 5.5 | Accept file edits · Medium | Executa o plano aprovado |
-| factory-debugger | Opus 5.5 | Accept file edits · High | Causa raiz e correção mínima |
+- **Sem subagentes** (app Claude ou Claude Code simples) → faz tu as fases, carregando as skills de cada fase.
+- **Com subagentes configurados** (opcional) → dá a cada um um papel fixo. Exemplo de configuração:
 
-  Cada agente começa sem contexto: passa-lhe sempre por escrito o pedido, o plano, os caminhos relevantes e o nome das skills a carregar.
-- **App Claude ou sem esses agentes** → faz as mesmas fases tu próprio, carregando as skills de cada fase. Subagentes só para pesquisa ou trabalho paralelo independente.
+| Papel | Esforço | Faz |
+|---|---|---|
+| Classificador | modelo leve, raciocínio baixo | Triagem rápida e barata |
+| Planeador | modelo forte, só leitura | Plano, sem editar ficheiros |
+| Implementador | modelo intermédio | Executa o plano aprovado |
+| Depurador | modelo forte | Causa raiz e correção mínima |
+
+  Cada subagente começa sem contexto: passa-lhe sempre por escrito o pedido, o plano, os caminhos relevantes e o nome das skills a carregar.
 - **Não inventar capacidades**: usar só as ferramentas presentes na sessão. Se uma etapa precisa de algo que não existe (emulador, Editor Unity, Roblox Studio, instância n8n, conta de loja, GPU), dizer o que falta, preparar tudo o resto e indicar o passo que o utilizador faz.
+- **Skills externas**: as marcadas com ° na tabela são skills ou plugins oficiais da Anthropic, não incluídos nesta coleção. Se não estiverem instalados, segue sem eles e avisa numa linha.
 
 ## 2. Fluxo
-1. **Classificar**: tipo (código, jogo, app móvel, site, automação, negócio, marketing, documento, infraestrutura, assets), tamanho (trivial / médio / projeto), motor ou stack, fase do ciclo (secção 3) e risco (reversível ou não). Com o factory-classifier, usa o campo `encaminhar_para` para decidir o próximo passo. Pedidos triviais (uma linha, typo) vão direto a implementar.
-2. **Planear**: plano numerado com ficheiros, verificação e critérios de aceitação (formato da skill `projeto-ponta-a-ponta`; com agentes, o factory-planner lê o código e devolve-o). Perguntas bloqueantes vão ao utilizador numa única ronda, e espera-se pela resposta.
+1. **Classificar**: tipo (código, jogo, app móvel, site, automação, negócio, marketing, documento, infraestrutura, assets), tamanho (trivial / médio / projeto), motor ou stack, fase do ciclo (secção 3) e risco (reversível ou não). Pedidos triviais (uma linha, typo) vão direto a implementar.
+2. **Planear**: plano numerado com ficheiros, verificação e critérios de aceitação (formato da skill `projeto-ponta-a-ponta`; com subagentes, o planeador lê o código e devolve-o). Perguntas bloqueantes vão ao utilizador numa única ronda, e espera-se pela resposta.
 3. **Aprovar só quando vale a pena** (secção 6). Caso contrário, avança e mostra o plano no início do trabalho.
-4. **Implementar** o plano aprovado, completo (com agentes: passa-o ao factory-implementer), sem alargar o âmbito. Decisões menores registam-se ("Decisão: …") em vez de perguntar.
-5. **Depurar** com `debugging-sistematico` (com agentes: factory-debugger) quando testes falham ou há bloqueio, passando o comando e o output exatos. Depois volta ao passo 4 para os passos restantes. No máximo 2 voltas implementar↔depurar no mesmo problema; à terceira, para e pergunta ao utilizador.
+4. **Implementar** o plano aprovado, completo (com subagentes: passa-o ao implementador), sem alargar o âmbito. Decisões menores registam-se ("Decisão: …") em vez de perguntar.
+5. **Depurar** com `debugging-sistematico` (com subagentes: o depurador) quando testes falham ou há bloqueio, passando o comando e o output exatos. Depois volta ao passo 4 para os passos restantes. No máximo 2 voltas implementar↔depurar no mesmo problema; à terceira, para e pergunta ao utilizador.
 6. **Verificar**: corre os comandos dos critérios de aceitação; aplica as revisões adequadas (segurança, QA, acessibilidade, privacidade, desempenho conforme o tipo). **Jogos**: antes de concluir alterações relevantes a mapas, terrenos, modelos 3D, veículos, cenas ou elementos visuais, corre sempre `game-visual-qa`; sem capturas ou inspeção da cena, a alteração fica marcada como "visual por validar".
 7. **Fechar**: resume o que mudou, o que foi testado e como, e o que ficou por fazer; atualiza o `progress.md` do projeto.
 
 Em projetos por checkpoints: um checkpoint = um ciclo completo planear → implementar → verificar → fechar.
 
 ## 3. Ciclo de produto completo (da oportunidade ao lançamento)
-Para "criar um produto/jogo/app" do zero, percorre as fases por ordem, saltando as que já estão feitas (ver ficheiros do projeto e memória):
-1. **Oportunidade** → descobrir-oportunidades → estrategia-e-painel-critico.
+Para "criar um produto/jogo/app" do zero, percorre as fases por ordem, saltando as que já estão feitas (ver ficheiros do projeto e notas existentes):
+1. **Oportunidade** → pesquisa de procura real e concorrência; decidir com dados se vale a pena (deep-research°, se instalada).
 2. **Validação** → prototipo-rapido (jogos) ou aposta mínima / landing (produtos) + precos-e-monetizacao.
-3. **Desenho** → arquitetura-software; game-design-economia (jogos); privacidade-rgpd desde o início se há dados pessoais; frontend-design para a interface.
+3. **Desenho** → arquitetura-software; game-design-economia (jogos); privacidade-rgpd desde o início se há dados pessoais; frontend-design° para a interface.
 4. **Construção** → projeto-ponta-a-ponta + skills da stack (tabela abaixo); git-gestao-projetos para branches e checkpoints.
 5. **Qualidade** → testes, revisao-codigo-seguranca, qa-webapp-playwright, acessibilidade, desempenho-e-custos, revisao-design-visual.
 6. **Preparação do lançamento** → analytics-metricas, localizacao-i18n (se há vários mercados), deploy-infraestrutura, publicar-jogo-steam-itch ou apps-mobile-expo (lojas), copy-e-conversao, seo-e-ia-seo, lancamento-e-crescimento.
-7. **Operação** → operacao-negocio.
+7. **Operação** → analytics-metricas para medir; revisão semanal com o utilizador (o que correu bem, gargalo principal, próxima experiência).
 
-**Modo Business Factory**: quando o pedido é encontrar e construir negócios/produtos que gerem receita ("encontra oportunidades", "cria um negócio", "faz dinheiro com…"), carrega a skill `business-factory`. Ela decide que apostas fazer, as portas G0–G5 e quando matar; este fluxo e a tabela abaixo continuam a dizer como executar cada passo.
 No fim de cada fase: entregável, decisão (avançar, corrigir, parar) e próximo passo. Tudo o que seria publicar, pagar ou gastar fica preparado e à espera de aprovação.
 
 ## 4. Encaminhamento de skills (carregar só as necessárias, normalmente 1–3)
@@ -64,12 +66,12 @@ No fim de cada fase: entregável, decisão (avançar, corrigir, parar) e próxim
 | Lento ou caro (web, backend, FPS, cloud, APIs de IA) | desempenho-e-custos | — |
 | Deploy, servidores, CI/CD, domínios, backups | deploy-infraestrutura | git-gestao-projetos |
 | Git, GitHub, PRs, versões, marcos e tarefas | git-gestao-projetos | — |
-| O que medir, eventos, funis, telemetria | analytics-metricas | plugin `data` para analisar |
-| Criar interface nova | frontend-design | — |
+| O que medir, eventos, funis, telemetria | analytics-metricas | plugin `data`° para analisar |
+| Criar interface nova | frontend-design° | revisao-design-visual |
 | Auditar design existente | revisao-design-visual | acessibilidade |
 | Unity 6 (código, física, input, builds) | unity6-gamedev | unity-editor-automacao |
 | Ferramentas e automação do Editor Unity | unity-editor-automacao | unity6-gamedev |
-| Roblox | roblox-gamedev | game-design-economia |
+| Roblox | especialista-jogos | game-design-economia |
 | Phaser, PixiJS, three.js | jogos-web | — |
 | Mapas/mundos procedurais, mundo aberto | mundos-procedurais-abertos | skill do motor |
 | Ciclo de jogo, progressão, economia, balanço | game-design-economia | precos-e-monetizacao |
@@ -81,27 +83,24 @@ No fim de cada fase: entregável, decisão (avançar, corrigir, parar) e próxim
 | Efeitos sonoros, música, mistura | audio-sound-design | — |
 | Publicar jogo | publicar-jogo-steam-itch | lancamento-e-crescimento |
 | Godot, Unreal, Bevy, pygame, LÖVE, Defold, Ebitengine, ou disciplina/género sem skill própria (IA de NPCs, save, shaders, níveis, géneros) | especialista-jogos | — |
-| Encontrar e construir negócios com receita, de ponta a ponta | business-factory | as das portas G0–G5 |
-| Ideias de negócio | descobrir-oportunidades | — |
-| Estratégia, plano, "vale a pena?" | estrategia-e-painel-critico | — |
 | Preços, planos, paywalls | precos-e-monetizacao | — |
-| Gerir um negócio em funcionamento | operacao-negocio | analytics-metricas |
+| Medir um negócio em funcionamento | analytics-metricas | — |
 | Textos de páginas, conversão, testes A/B | copy-e-conversao | — |
 | SEO e visibilidade em IA | seo-e-ia-seo | — |
 | Lançamento e crescimento | lancamento-e-crescimento | — |
 | Implementar funcionalidades vistas numa referência externa (vídeo, jogo, app, site, repo, tutorial, screenshot) | reference-to-implementation | skills da stack |
-| Pesquisa extensa com relatório | deep-research | — |
-| Documento, folha, apresentação | tipo de artifact ou docx/xlsx/pptx/pdf | — |
-| Criar ou melhorar skills | skill-creator | — |
+| Pesquisa extensa com relatório | deep-research° | — |
+| Documento, folha, apresentação | docx° / xlsx° / pptx° / pdf° | — |
+| Criar ou melhorar skills | skill-creator° | — |
 
-Se uma skill da tabela não estiver instalada, segue sem ela e avisa numa linha.
+° Skill ou plugin oficial da Anthropic, fora desta coleção. Se uma skill da tabela não estiver instalada, segue sem ela e avisa numa linha.
 
 **Precedência em caso de sobreposição** (para não carregar duas skills que fazem o mesmo):
-- Unity/Roblox/web/game feel/protótipos/publicação: as skills condensadas primeiro (funcionam offline); `especialista-jogos` só para o que elas não cobrem ou quando é preciso mais detalhe.
-- Criar UI → `frontend-design`; rever UI → `revisao-design-visual`; conformidade WCAG → `acessibilidade`. Não usar as três para o mesmo passo.
+- Unity/web/game feel/protótipos/publicação: as skills específicas primeiro (funcionam offline); `especialista-jogos` para Roblox e outros motores, ou quando é preciso mais detalhe.
+- Criar UI → `frontend-design`°; rever UI → `revisao-design-visual`; conformidade WCAG → `acessibilidade`. Não usar as três para o mesmo passo.
 - Jogos: balanço interno → `game-design-economia`; preço ao jogador → `precos-e-monetizacao`.
 - Custos de cloud: dimensionar e otimizar → `desempenho-e-custos`; montar e operar → `deploy-infraestrutura`.
-- Analytics: definir e recolher → `analytics-metricas`; analisar dados já recolhidos → plugin `data`; pontuação semanal → `operacao-negocio`.
+- Analytics: definir e recolher → `analytics-metricas`; analisar dados já recolhidos → plugin `data`°.
 - CI: testes e PRs → `git-gestao-projetos`; deploy → `deploy-infraestrutura`; builds de lojas móveis → `apps-mobile-expo`.
 - Webhooks em código próprio → `backend-bases-dados` (+ secção de webhooks de `automacao-workflows`); em n8n/Make/Zapier → `automacao-workflows`.
 - Se duas skills se contradizem, segue a mais específica para a stack em uso e regista a decisão.

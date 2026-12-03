@@ -1,6 +1,6 @@
 # Claude Skills em Português 🇵🇹
 
-Coleção de **40 skills para o Claude**, escritas em português de Portugal, para desenvolvimento de jogos, software, produto e negócio.
+Coleção de **37 skills para o Claude**, escritas em português de Portugal, para desenvolvimento de jogos, software, produto e negócio.
 
 Uma *skill* é uma pasta com um ficheiro `SKILL.md`: instruções que o Claude carrega quando a tarefa encaixa na descrição. Ensinam-lhe um método de trabalho (como depurar, como rever segurança, como publicar um jogo na Steam) em vez de respostas genéricas.
 
@@ -10,7 +10,7 @@ Uma *skill* é uma pasta com um ficheiro `SKILL.md`: instruções que o Claude c
 - **Práticas e verificáveis:** cada skill diz o que fazer, como confirmar que ficou bem e o que entregar no fim.
 - **Seguras por defeito:** gastos, publicações, credenciais e ações irreversíveis ficam sempre sujeitos a aprovação do utilizador.
 - **Honestas sobre limites:** dizem o que não é possível fazer no ambiente (sem emulador, sem GPU, sem ouvir som) em vez de fingir.
-- **Ligadas entre si:** skills como `factory-orchestration` e `projeto-ponta-a-ponta` coordenam as outras.
+- **Ligadas entre si:** `orquestracao-tarefas` é um método geral que funciona com quaisquer skills; `factory-orchestration` é a versão específica que sabe qual skill desta coleção usar em cada fase.
 
 ## Skills
 
@@ -35,7 +35,7 @@ Criar, polir, testar e publicar jogos (Unity, web, Roblox, Steam).
 | [`audio-sound-design`](skills/jogos/audio-sound-design/SKILL.md) | Criar, tratar e integrar som em jogos, apps e vídeos: efeitos sonoros procedurais, processamento com ffmpeg (loudness, cortes, loops, formatos), variação, mixagem por buses, música adaptativa e licenças de áudio. |
 | [`publicar-jogo-steam-itch`](skills/jogos/publicar-jogo-steam-itch/SKILL.md) | Publicar ou atualizar um jogo na Steam (Steamworks, SteamPipe, depots, branches beta, revisão) ou no itch.io (butler, canais, HTML5), incluindo checklists antes do lançamento. |
 
-### [🛠️ Desenvolvimento de software](skills/desenvolvimento) — 14 skills
+### [🛠️ Desenvolvimento de software](skills/desenvolvimento) — 15 skills
 
 Construir, rever, testar e pôr em produção apps, sites, APIs e automações.
 
@@ -54,7 +54,8 @@ Construir, rever, testar e pôr em produção apps, sites, APIs e automações.
 | [`ia-em-produtos`](skills/desenvolvimento/ia-em-produtos/SKILL.md) | Integrar IA (LLMs) numa app, site, jogo ou automação: escolher modelo, prompts, saídas estruturadas, ferramentas, RAG, agentes, avaliações, segurança contra prompt injection, custos, latência e privacidade. |
 | [`automacao-workflows`](skills/desenvolvimento/automacao-workflows/SKILL.md) | Automatizar processos com n8n (ou Make/Zapier), APIs e webhooks: desenhar workflows, receber e enviar webhooks com segurança, tratar erros e retries, credenciais, testes e publicação controlada. |
 | [`reference-to-implementation`](skills/desenvolvimento/reference-to-implementation/SKILL.md) | O utilizador dá uma referência externa (vídeo do YouTube ou de gameplay, jogo, app, site, repositório GitHub, tutorial, método de negócio, automação, screenshot, documentação) e quer essas funcionalidades implementadas e testadas num projeto dele. |
-| [`factory-orchestration`](skills/desenvolvimento/factory-orchestration/SKILL.md) | Coordena qualquer tarefa com vários passos (código, jogos, apps, sites, negócio, marketing), da oportunidade ao lançamento: escolhe as skills certas sem duplicar, gere contexto e tokens, e só pede aprovação para gastos, pagamentos, publicações, credenciais e ações irreversíveis. |
+| [`orquestracao-tarefas`](skills/desenvolvimento/orquestracao-tarefas/SKILL.md) | Coordenar qualquer tarefa com vários passos com quaisquer skills instaladas: classificar, planear, executar, depurar, verificar e fechar, com aprovação para ações sensíveis. |
+| [`factory-orchestration`](skills/desenvolvimento/factory-orchestration/SKILL.md) | Versão específica para esta coleção: coordena tarefas da oportunidade ao lançamento e sabe que skill usar em cada fase. |
 
 ### [🎨 Design, qualidade e conformidade](skills/design-e-qualidade) — 5 skills
 
@@ -68,20 +69,16 @@ Rever o aspeto, a acessibilidade, as línguas, a privacidade e as métricas de u
 | [`privacidade-rgpd`](skills/design-e-qualidade/privacidade-rgpd/SKILL.md) | Desenhar ou rever apps, sites, jogos ou automações que tratam dados pessoais na UE: RGPD, minimização, consentimento e cookies, direitos dos utilizadores, retenção, segurança, subcontratantes, política de privacidade e menores. |
 | [`analytics-metricas`](skills/design-e-qualidade/analytics-metricas/SKILL.md) | Definir o que medir num produto, site, app ou jogo e montar a medição: métricas e KPIs, plano de eventos, instrumentação respeitando o RGPD, funis, coortes e retenção, telemetria de jogos, dashboards e validação dos dados. |
 
-### [📈 Negócio e marketing](skills/negocio-e-marketing) — 8 skills
+### [📈 Negócio e marketing](skills/negocio-e-marketing) — 4 skills
 
-Encontrar ideias, validar, definir preços, escrever textos, lançar e gerir um negócio digital.
+Definir preços, escrever textos que convertem, SEO e lançamento de produtos digitais.
 
 | Skill | Para que serve |
 | --- | --- |
-| [`business-factory`](skills/negocio-e-marketing/business-factory/SKILL.md) | Encontrar oportunidades legítimas de receita digital e levá-las até um produto construído, testado e pronto a lançar (micro-SaaS, apps com IA, jogos, automações), com prova de procura, portefólio de apostas e critérios para matar ou continuar. |
-| [`descobrir-oportunidades`](skills/negocio-e-marketing/descobrir-oportunidades/SKILL.md) | Encontrar e validar ideias de negócio, produto, app ou jogo: pesquisar procura real e lacunas de mercado, gerar ideias pontuadas e reduzi-las a uma aposta testável numa semana. |
-| [`estrategia-e-painel-critico`](skills/negocio-e-marketing/estrategia-e-painel-critico/SKILL.md) | Criar ou testar uma estratégia de negócio ou plano de produto: premissas, modelo de negócio, unit economics, go-to-market, e um painel de críticos (investidor, cliente, operador, cético) que dá um veredicto. |
 | [`precos-e-monetizacao`](skills/negocio-e-marketing/precos-e-monetizacao/SKILL.md) | Decidir preços, planos, ofertas, paywalls e modelo de monetização de SaaS, serviços, apps ou jogos (Steam, mobile, Roblox), incluindo quando subir preços e como testar. |
 | [`copy-e-conversao`](skills/negocio-e-marketing/copy-e-conversao/SKILL.md) | Escrever, rever ou otimizar textos de páginas (home, landing, preços, loja Steam/App Store) e aumentar conversões: proposta de valor, títulos, CTAs, provas sociais, formulários e testes A/B. |
 | [`seo-e-ia-seo`](skills/negocio-e-marketing/seo-e-ia-seo/SKILL.md) | Auditar e melhorar SEO de um site (técnico, on-page, conteúdo, local) e a visibilidade em respostas de IA (Google AI Overviews, ChatGPT, Perplexity, Claude), incluindo schema JSON-LD. |
 | [`lancamento-e-crescimento`](skills/negocio-e-marketing/lancamento-e-crescimento/SKILL.md) | Planear o lançamento de um produto, app, site ou jogo e o crescimento depois: canais próprios/alugados/emprestados, redes sociais, conteúdo, email, comunidades, Product Hunt e Steam (wishlists, Next Fest). |
-| [`operacao-negocio`](skills/negocio-e-marketing/operacao-negocio/SKILL.md) | Gerir um negócio, produto ou canal que já está a funcionar: ciclo semanal, pontuação de saúde, gargalo principal, experiências, automações seguras, retrospetiva e coordenação das skills de negócio e marketing. |
 
 ### [🏭 Engenharia](skills/engenharia) — 1 skills
 
@@ -132,4 +129,4 @@ Contribuições são bem-vindas: novas skills, correções, exemplos ou traduç�
 
 ## Licença
 
-[MIT](LICENSE) © 2026 guiponte
+[MIT](LICENSE) © 2026 guiponte. As skills adaptadas de outros projetos mantêm a licença de origem (MIT ou Apache 2.0); ver [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

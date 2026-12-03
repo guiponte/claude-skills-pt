@@ -11,7 +11,7 @@ Adaptado em parte de supabase/agent-skills (supabase-postgres-best-practices, su
 - **Postgres** por omissão (gerido: Supabase, Neon, Railway). **SQLite** para apps locais, protótipos e ferramentas de um só utilizador.
 - **Supabase** quando dá jeito ter auth, storage, realtime e APIs prontas; mas a segurança passa a depender de RLS bem feita.
 - Backend próprio: Node (Fastify/Hono/NestJS) ou Python (FastAPI) com ORM/query builder tipado (Prisma, Drizzle, SQLAlchemy). Segue o que o projeto já usa.
-- Jogos: Roblox → DataStores (`roblox-gamedev`); Unity online → backend do serviço de rede escolhido ou API própria só para o que precisa de autoridade (contas, economia, leaderboards).
+- Jogos: Roblox → DataStores (`especialista-jogos`); Unity online → backend do serviço de rede escolhido ou API própria só para o que precisa de autoridade (contas, economia, leaderboards).
 
 ## 2. Esquema (o modelo de dados segue as queries)
 - Lista primeiro as queries e as regras de integridade; o esquema serve-as. Campos consultados, filtrados ou atualizados sozinhos → colunas próprias; JSONB só para documentos lidos inteiros ou atributos realmente variáveis.

@@ -5,7 +5,7 @@ description: "Usar para pôr apps, sites, APIs, bots ou servidores de jogo em pr
 
 # Deploy e infraestrutura
 
-Inspirado em garrytan/gstack (setup-deploy, land-and-deploy, canary; MIT, (c) 2026 Garry Tan) e iamzifei/show-me-the-money (money-ops, modo canary; CC BY-NC 4.0, uso próprio). Reescrito de forma independente do fornecedor.
+Inspirado em garrytan/gstack (setup-deploy, land-and-deploy, canary; MIT, (c) 2026 Garry Tan) e na ideia de lançamento canary de iamzifei/show-me-the-money. Reescrito de forma independente do fornecedor.
 
 **Aprovação humana obrigatória** antes de: criar recursos pagos ou subir de plano, comprar domínios, fazer deploy para produção, correr migrações em produção, apagar recursos ou dados. Mostra o custo mensal estimado (confirmado na página de preços atual) e se a ação é reversível.
 

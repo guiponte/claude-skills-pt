@@ -5,7 +5,7 @@ description: "Usar para modelar peças de plástico em CAD, prepará-las para mo
 
 # Peças de plástico: CAD, moldes e impressão 3D
 
-Para peças **físicas** com dimensões reais. Assets visuais para jogos ficam com `blender-assets-3d`; custos e plano de negócio de um produto com `estrategia-e-painel-critico` / `business-factory`.
+Para peças **físicas** com dimensões reais. Assets visuais para jogos ficam com `blender-assets-3d`; custos e plano de negócio do produto ficam fora desta skill.
 
 ## O que é possível (verificado)
 - **No ambiente de código**: CAD paramétrico em Python com **build123d** (OpenCascade): sólidos, furos, cascas (`offset`), ângulos de saída (`draft`), filetes, exportação **STEP** (para CAD/fabricantes) e **STL**; **trimesh** para verificar malhas (fechada/manifold, dimensões, volume) e medir espessuras de parede por raycast. Massa = volume × densidade do material. Pré-visualizações: importar o STL no Blender (`bpy`) e renderizar pequeno.

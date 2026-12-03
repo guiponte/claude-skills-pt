@@ -5,7 +5,7 @@ description: "Usar para definir o que medir num produto, site, app ou jogo e mon
 
 # Analytics e métricas
 
-Adaptado de coreyhaines31/marketingskills (analytics, conversion-tracking; MIT, (c) 2025 Corey Haines), alargado a produto e jogos. A análise de dados já recolhidos (queries, estatística, gráficos) fica com o plugin `data` (analyze, statistical-analysis, build-dashboard, validate-data); esta skill trata de **decidir o que medir e montar a recolha**. A pontuação semanal do negócio fica com `operacao-negocio`.
+Adaptado de coreyhaines31/marketingskills (analytics, conversion-tracking; MIT, (c) 2025 Corey Haines), alargado a produto e jogos. A análise de dados já recolhidos (queries, estatística, gráficos) fica com o plugin `data` (analyze, statistical-analysis, build-dashboard, validate-data); esta skill trata de **decidir o que medir e montar a recolha**.
 
 ## Princípios
 1. **Medir para decidir**: cada evento responde a uma pergunta que muda uma decisão. Nada de métricas de vaidade.

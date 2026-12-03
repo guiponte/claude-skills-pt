@@ -5,7 +5,7 @@ description: "Usar para desenhar e equilibrar um jogo: ciclo principal, progress
 
 # Game design e economia de jogos
 
-Cobre o design e o equilíbrio interno de qualquer jogo. O preço ao jogador e a monetização ficam com `precos-e-monetizacao`; os detalhes de implementação Roblox ficam com `roblox-gamedev`.
+Cobre o design e o equilíbrio interno de qualquer jogo. O preço ao jogador e a monetização ficam com `precos-e-monetizacao`; os detalhes de implementação Roblox ficam com `especialista-jogos`.
 
 ## 1. Fundamentos (escrever antes dos números)
 - **Fantasia**: o que o jogador faz e sente, numa frase.
