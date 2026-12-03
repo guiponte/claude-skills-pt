@@ -13,8 +13,15 @@ Obrigado por quereres ajudar! Há três formas simples:
 - Escrita em **português de Portugal**, direta e prática.
 - Dizer **como verificar** o resultado e **o que entregar** no fim.
 - Ações com custo, publicações, credenciais e ações irreversíveis ficam sempre sujeitas a aprovação do utilizador.
-- Sem dados pessoais, chaves de API ou conteúdo copiado sem licença.
+- Sem dados pessoais, chaves de API ou caminhos do teu computador.
+- Diz o que a skill precisa (Python, Playwright, Blender...) e o que fazer quando não está disponível: a skill tem de funcionar na app Claude e no Claude Code.
+- Skills referidas pelo nome têm de existir nesta coleção; as externas (da Anthropic, por exemplo) identificam-se como tal e são opcionais.
+
+## Licenças
+
+Este repositório é MIT. Só aceitamos adaptações de projetos com licenças compatíveis (MIT, Apache 2.0, BSD...). Nada com licenças "não comercial" (CC BY-NC), "sem derivados" ou com notas a proibir redistribuição. Indica a origem e a licença no início do `SKILL.md` e acrescenta-a a `THIRD_PARTY_NOTICES.md`.
 
 ## Testar antes de enviar
 
-Instala a skill (ver README) e experimenta-a com 2 ou 3 pedidos reais. Indica no *pull request* o que testaste.
+1. Corre `python3 scripts/validar.py` (o mesmo teste corre automaticamente em cada *pull request*).
+2. Instala a skill (ver README) e experimenta-a com 2 ou 3 pedidos reais. Indica no *pull request* o que testaste e onde.

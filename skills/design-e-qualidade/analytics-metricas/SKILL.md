@@ -5,7 +5,7 @@ description: "Usar para definir o que medir num produto, site, app ou jogo e mon
 
 # Analytics e métricas
 
-Adaptado de coreyhaines31/marketingskills (analytics, conversion-tracking; MIT, (c) 2025 Corey Haines), alargado a produto e jogos. A análise de dados já recolhidos (queries, estatística, gráficos) fica com o plugin `data` (analyze, statistical-analysis, build-dashboard, validate-data); esta skill trata de **decidir o que medir e montar a recolha**.
+Adaptado de coreyhaines31/marketingskills (analytics, conversion-tracking; MIT, (c) 2025 Corey Haines), alargado a produto e jogos. A análise de dados já recolhidos (queries, estatística, gráficos) fica com o plugin `data` da Anthropic, se estiver instalado (analyze, statistical-analysis, build-dashboard, validate-data); esta skill trata de **decidir o que medir e montar a recolha**.
 
 ## Princípios
 1. **Medir para decidir**: cada evento responde a uma pergunta que muda uma decisão. Nada de métricas de vaidade.
@@ -48,7 +48,7 @@ Convenção: `objeto_ação` no passado e em snake_case (`signup_completed`, `le
 
 ## 6. Ler e decidir
 - Funis com a janela e a definição escritas; coortes de retenção; segmentar só por dimensões com volume suficiente; para testes A/B, ver `copy-e-conversao`.
-- Dashboards: poucos números com tendência e meta, como artifact Dashboard ou com o plugin `data` (build-dashboard).
+- Dashboards: poucos números com tendência e meta, numa ferramenta de dashboards (Looker Studio, Metabase, Grafana, PostHog) ou com o plugin `data` da Anthropic, se estiver instalado.
 - Cada análise acaba numa recomendação ligada ao objetivo declarado, com o que cada opção ganha e perde.
 
 ## Saída

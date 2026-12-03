@@ -5,7 +5,7 @@ description: "Usar para pôr apps, sites, APIs, bots ou servidores de jogo em pr
 
 # Deploy e infraestrutura
 
-Inspirado em garrytan/gstack (setup-deploy, land-and-deploy, canary; MIT, (c) 2026 Garry Tan) e na ideia de lançamento canary de iamzifei/show-me-the-money. Reescrito de forma independente do fornecedor.
+Inspirado em garrytan/gstack (setup-deploy, land-and-deploy, canary; MIT, (c) 2026 Garry Tan). Reescrito de forma independente do fornecedor.
 
 **Aprovação humana obrigatória** antes de: criar recursos pagos ou subir de plano, comprar domínios, fazer deploy para produção, correr migrações em produção, apagar recursos ou dados. Mostra o custo mensal estimado (confirmado na página de preços atual) e se a ação é reversível.
 
@@ -17,7 +17,7 @@ Inspirado em garrytan/gstack (setup-deploy, land-and-deploy, canary; MIT, (c) 20
 | API/backend com estado, bots, workers, cron | Railway, Render, Fly.io, ou um VPS pequeno com Docker |
 | Base de dados gerida | Postgres gerido (Neon, Supabase, Railway) ou SQLite com backups para coisas pequenas |
 | Ficheiros/fotos | Armazenamento de objetos (Cloudflare R2, S3, Backblaze B2) |
-| Self-hosted em casa (NAS, arquivo de fotos) | Docker Compose + reverse proxy (Caddy) + Tailscale/WireGuard em vez de abrir portas |
+| Self-hosted em casa (NAS, serviços caseiros) | Docker Compose + reverse proxy (Caddy) + Tailscale/WireGuard em vez de abrir portas |
 | Servidor de jogo dedicado | VPS perto dos jogadores; para co-op pequeno, preferir host-cliente/relay do serviço de rede do motor |
 | Bots de automação/trading 24/7 | VPS ou PaaS com reinício automático, logs e alertas |
 Critérios: custo com o tráfego real, escalar a zero, região (UE para dados de clientes portugueses, por causa do RGPD), facilidade de rollback. Confirma preços e tiers gratuitos atuais antes de recomendar.

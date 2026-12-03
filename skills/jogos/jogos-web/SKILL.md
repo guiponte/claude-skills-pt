@@ -5,7 +5,7 @@ description: "Usar para criar ou corrigir jogos no browser com Phaser, PixiJS ou
 
 # Jogos web (Phaser, PixiJS, three.js)
 
-Adaptado de gamedev-skills/awesome-gamedev-agent-skills (phaser-core, phaser-arcade-physics, pixijs-rendering, threejs-scene-setup, threejs-gltf-loading, threejs-materials-lighting, game-feel; Apache 2.0). Condensado para a app Claude.
+Adaptado de gamedev-skills/awesome-gamedev-agent-skills (phaser-core, phaser-arcade-physics, pixijs-rendering, threejs-scene-setup, threejs-gltf-loading, threejs-materials-lighting, game-feel; Apache 2.0). Condensado.
 
 ## Regras comuns
 1. **Lê a versão instalada** (`package.json`, lockfile, import map). Phaser 3 ≠ 4, PixiJS 7 ≠ 8, three.js muda entre releases: respostas "de memória" de outra versão partem.

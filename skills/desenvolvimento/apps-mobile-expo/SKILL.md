@@ -7,7 +7,7 @@ description: "Usar para criar, melhorar ou publicar apps Android e iOS com Expo/
 
 Adaptado de expo/skills (expo-overview, expo-project-structure, eas-app-stores e outras; MIT, (c) 650 Industries, Inc. — Expo) e callstackincubator/agent-skills (react-native-best-practices; MIT, (c) 2026 Callstack Incubator). Condensado. Se o projeto estiver num ambiente com as skills oficiais da Expo instaladas (Claude Code: plugin `expo`), usa-as para o detalhe.
 
-**O que é possível aqui:** escrever e testar o código (TypeScript, testes unitários, versão web com Playwright). **Não há emuladores nem telemóveis neste ambiente**: o teste no dispositivo é feito pelo utilizador (Expo Go ou development build) ou num simulador remoto da Expo. Builds na cloud EAS e contas de programador (Apple Developer, Google Play) **têm custos** → aprovação.
+**O que é possível (depende do ambiente):** escrever e testar o código (TypeScript, testes unitários, versão web com Playwright). **Na app Claude não há emuladores nem telemóveis** (no Claude Code local pode haver, se estiverem instalados): o teste no dispositivo é feito pelo utilizador (Expo Go ou development build) ou num simulador remoto da Expo. Builds na cloud EAS e contas de programador (Apple Developer, Google Play) **têm custos** → aprovação.
 
 ## 1. Começar
 - Confirma que é Expo (`expo` no `package.json`) e lê a versão do SDK; segue as versões de bibliotecas compatíveis com esse SDK (`npx expo install <pacote>`, nunca `npm install` de versões soltas para pacotes nativos).

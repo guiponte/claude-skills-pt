@@ -1,0 +1,26 @@
+name: Proposta de skill nova
+description: Ideia para uma skill que ainda não existe
+labels: [nova-skill]
+body:
+  - type: input
+    id: nome
+    attributes:
+      label: Nome sugerido
+      placeholder: ex. arduino-eletronica
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      options: [jogos, desenvolvimento, design-e-qualidade, negocio-e-marketing, engenharia, nova área]
+  - type: textarea
+    id: quando
+    attributes:
+      label: Quando deve ser usada
+      description: Que pedidos a devem ativar? Dá 2 ou 3 exemplos reais.
+    validations:
+      required: true
+  - type: textarea
+    id: fontes
+    attributes:
+      label: Fontes
+      description: Documentação oficial ou projetos em que te baseias. Se for adaptação, indica a licença (só MIT, Apache 2.0 ou compatíveis).

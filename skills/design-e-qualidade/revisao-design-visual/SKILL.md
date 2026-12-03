@@ -5,7 +5,7 @@ description: "Usar para auditar o design de um site, app ou jogo já feito (ou d
 
 # Revisão de design visual
 
-Adaptado de garrytan/gstack design-review e design-consultation (MIT, (c) 2026 Garry Tan). Sem browser Aside nem geradores de mockups: usa screenshots (Playwright ou imagens enviadas). Complementa a skill frontend-design (direção estética ao criar); esta é para **auditar e corrigir** o que existe.
+Adaptado de garrytan/gstack design-review e design-consultation (MIT, (c) 2026 Garry Tan). Sem browser Aside nem geradores de mockups: usa screenshots (Playwright ou imagens enviadas). Complementa a skill `frontend-design` da Anthropic, se estiver instalada (direção estética ao criar); esta é para **auditar e corrigir** o que existe.
 
 ## Regras
 1. Pensa como designer, não como QA: parece intencional?

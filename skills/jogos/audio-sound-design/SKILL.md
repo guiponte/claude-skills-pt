@@ -7,8 +7,9 @@ description: "Usar para criar, tratar e integrar som em jogos, apps e vídeos: e
 
 Método de mixagem baseado na disciplina audio-design de gamedev-skills/awesome-gamedev-agent-skills (Apache 2.0), adaptado a Unity, Roblox e web, com a produção de ficheiros acrescentada nesta skill.
 
-## O que é possível (verificado)
-- No ambiente de código existem **Python (numpy, scipy)** e **ffmpeg** (com Vorbis, Opus e MP3): dá para **gerar efeitos sonoros procedurais** (síntese estilo sfxr: moedas, saltos, lasers, explosões, cliques de UI, ruídos) e **processar** ficheiros (cortar, fades, normalizar, converter, fazer loops, medir loudness).
+## O que é possível
+Verifica primeiro o que o teu ambiente tem (na app Claude, a sandbox de código; no Claude Code, o teu computador) — o que se segue foi verificado na sandbox da app Claude.
+- Na sandbox existem **Python (numpy, scipy)** e **ffmpeg** (com Vorbis, Opus e MP3): dá para **gerar efeitos sonoros procedurais** (síntese estilo sfxr: moedas, saltos, lasers, explosões, cliques de UI, ruídos) e **processar** ficheiros (cortar, fades, normalizar, converter, fazer loops, medir loudness).
 - **Não é possível ouvir** aqui: a verificação é por medição (pico, loudness, duração, espectro) e o utilizador ouve e aprova. Para algo que soe bem à primeira, gerar 3–5 variantes e deixar escolher.
 - **Não é composição musical de qualidade comercial nem gravação de voz.** Música: bibliotecas licenciadas, compositores, ou ferramentas de geração externas (verificar a licença e declarar o uso de IA nas lojas). Vozes: atores ou TTS com licença comercial.
 

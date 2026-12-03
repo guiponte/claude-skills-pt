@@ -7,8 +7,9 @@ description: "Usar para criar ou preparar modelos e assets 3D com Blender por c�
 
 Pipeline de assets para jogos e web feito com a API Python do Blender (`bpy`). Direção de arte e escolha do caminho de produção também estão na disciplina create-game-assets do pack `especialista-jogos`.
 
-## O que é possível (verificado)
-- **No ambiente de código**: `pip install bpy --break-system-packages` instala o Blender como módulo Python (testado com 5.3, sem interface). Dá para gerar geometria, modificadores, materiais, UVs, animações por keyframes, exportar `.glb`/`.gltf`/`.fbx`/`.obj` e renderizar pré-visualizações PNG.
+## O que é possível
+Verifica primeiro o que o teu ambiente tem (na app Claude, a sandbox de código; no Claude Code, o teu computador) — o que se segue foi verificado na sandbox da app Claude.
+- **Na sandbox ou num computador com Python**: `pip install bpy --break-system-packages` instala o Blender como módulo Python (testado com 5.3, sem interface). Dá para gerar geometria, modificadores, materiais, UVs, animações por keyframes, exportar `.glb`/`.gltf`/`.fbx`/`.obj` e renderizar pré-visualizações PNG.
 - **Renders são lentos** (sem GPU, renderização por software): usar resoluções pequenas (≤ 640 px) e poucas amostras só para verificar forma e cor; renders finais no PC do utilizador.
 - **No PC do utilizador**: com o Blender instalado e acesso ao computador, os scripts podem correr com `blender -b ficheiro.blend --python script.py`; sem isso, entregar o script e o utilizador corre-o (Scripting → Run Script).
 - **Não é escultura nem modelação artística orgânica de alta qualidade**: personagens detalhadas, rostos e texturas pintadas à mão estão fora do alcance de código. Para isso: assets licenciados (Kenney, Quaternius, Poly Haven — confirmar licenças), artistas, ou ferramentas próprias. Aqui brilham: props, modulares, arquitetura, low-poly estilizado, procedimentais, kits de níveis, limpeza e conversão de assets existentes.

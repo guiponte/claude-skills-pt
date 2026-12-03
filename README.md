@@ -116,11 +116,14 @@ skills/
       SKILL.md        # nome, descrição (quando usar) e instruções
 scripts/
   empacotar.sh    # gera os ZIP para carregar no Claude
+  validar.py      # verifica nomes, descrições e referências entre skills
 ```
 
 ## Contribuir
 
-Contribuições são bem-vindas: novas skills, correções, exemplos ou traduções. Lê o [CONTRIBUTING.md](CONTRIBUTING.md).
+Contribuições são bem-vindas: novas skills, correções, exemplos ou traduções. Lê o [CONTRIBUTING.md](CONTRIBUTING.md) e usa os modelos de *issue* para reportar problemas ou propor skills.
+
+**Onde funcionam:** todas as skills funcionam na app Claude e no Claude Code. Algumas fazem mais quando há ferramentas instaladas (Python, Playwright, Blender, Unity, emuladores) e dizem o que fazer quando não há.
 
 ## Créditos
 

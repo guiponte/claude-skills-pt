@@ -1,0 +1,30 @@
+name: Problema numa skill
+description: Uma skill deu um resultado errado, desatualizado ou confuso
+labels: [problema]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Skill
+      placeholder: ex. debugging-sistematico
+    validations:
+      required: true
+  - type: dropdown
+    id: ambiente
+    attributes:
+      label: Onde usaste
+      options: [App Claude (web, desktop ou telemóvel), Claude Code, Outro]
+    validations:
+      required: true
+  - type: textarea
+    id: pedido
+    attributes:
+      label: O que pediste ao Claude
+    validations:
+      required: true
+  - type: textarea
+    id: resultado
+    attributes:
+      label: O que aconteceu e o que esperavas
+    validations:
+      required: true

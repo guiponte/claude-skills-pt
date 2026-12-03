@@ -5,7 +5,7 @@ description: "Usar para escrever, corrigir ou rever código e projetos Unity 6 (
 
 # Unity 6 — desenvolvimento de jogos
 
-Adaptado de gamedev-skills/awesome-gamedev-agent-skills (unity-csharp-scripting, unity-physics, unity-input-system, unity-animation, unity-navmesh, unity-scriptableobjects, unity-tilemap-2d, unity-build-pipeline, unity-build-size; Apache 2.0). Verificado pelos autores contra Unity 6000.3 LTS. Condensado; sem os scripts auxiliares nem a CLI do Unity. Na app Claude o Editor não está disponível: verifica-se lendo os ficheiros do projeto (YAML/JSON) e pedindo à pessoa que corra testes ou Play e cole a consola.
+Adaptado de gamedev-skills/awesome-gamedev-agent-skills (unity-csharp-scripting, unity-physics, unity-input-system, unity-animation, unity-navmesh, unity-scriptableobjects, unity-tilemap-2d, unity-build-pipeline, unity-build-size; Apache 2.0). Verificado pelos autores contra Unity 6000.3 LTS. Condensado; sem os scripts auxiliares nem a CLI do Unity. Sem acesso ao Editor (por exemplo, na app Claude): verifica-se lendo os ficheiros do projeto (YAML/JSON) e pedindo à pessoa que corra testes ou Play e cole a consola.
 
 ## Regras gerais
 1. **Lê as versões primeiro**: `ProjectSettings/ProjectVersion.txt` e `Packages/manifest.json`. Não uses APIs de outra versão.

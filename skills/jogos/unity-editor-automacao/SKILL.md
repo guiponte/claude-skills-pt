@@ -50,7 +50,7 @@ Complementa `unity6-gamedev` (código de jogo). Aqui trata-se de **código que c
 - Testes EditMode para a lógica das ferramentas (ex.: o validador encontra os casos plantados num projeto de teste).
 - Undo funciona (Ctrl+Z desfaz a operação inteira num passo).
 - Correr em modo "dry run" primeiro num projeto real e rever a lista.
-- Na app Claude não há Editor: entregar os scripts completos com o caminho exato e pedir à pessoa que corra o menu ou o comando e cole a consola.
+- Sem acesso ao Editor (por exemplo, na app Claude): entregar os scripts completos com o caminho exato e pedir à pessoa que corra o menu ou o comando e cole a consola.
 
 ## Armadilhas
 - Esquecer `SetDirty`/Undo → mudanças perdidas ao fechar.

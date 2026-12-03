@@ -7,7 +7,7 @@ description: "Usar para automatizar processos com n8n (ou Make/Zapier), APIs e w
 
 Adaptado de n8n-io/skills (using-n8n-skills, workflow-lifecycle, error-handling, credentials-and-security e outras; Apache 2.0, n8n GmbH), condensado e traduzido. **O n8n muda depressa: confia na documentação atual e nas ferramentas do próprio n8n mais do que na memória do modelo.**
 
-**O que é possível aqui:** com o servidor MCP do n8n ligado à conversa, criar, validar e testar workflows na instância do utilizador (e, se as skills oficiais `n8n-io/skills` estiverem disponíveis, segui-las). Sem ligação, gerar o workflow em JSON para importar no n8n e o utilizador faz a importação, as credenciais e o teste.
+**O que é possível:** com o servidor MCP do n8n ligado à conversa, criar, validar e testar workflows na instância do utilizador (e, se as skills oficiais `n8n-io/skills` estiverem disponíveis, segui-las). Sem ligação, gerar o workflow em JSON para importar no n8n e o utilizador faz a importação, as credenciais e o teste.
 
 ## 1. Planear
 - Objetivo, gatilho (webhook, agendamento, evento de app, formulário, chat), entradas, saídas, volume e frequência, o que acontece quando falha, quem vê o resultado.

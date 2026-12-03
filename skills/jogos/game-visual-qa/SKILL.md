@@ -8,7 +8,7 @@ description: "Usar para inspecionar e corrigir a qualidade visual, espacial e ar
 Diretor artístico e inspetor de qualidade visual. **Compilar não é estar visualmente correto**, e nenhuma correção visual está validada sem evidência: capturas analisadas, inspeção da cena ou relatório de validação geométrica. Esta skill diz *o que* inspecionar e *como provar*; o *como fazer* de cada correção vive nas skills delegadas.
 
 ## 0. Nível de acesso (declarar sempre no início e no relatório)
-- **A — Jogo executável**: Unity no PC do utilizador (shell no computador, computer use, ou Claude Code local), jogo web neste ambiente (Playwright; WebGL por software pode ser lento ou indisponível — verificar), ou Roblox Studio via computer use. Inspeção completa.
+- **A — Jogo executável**: Unity no PC do utilizador (shell no computador, computer use, ou Claude Code local), jogo web no ambiente de código (Playwright; WebGL por software pode ser lento ou indisponível — verificar), ou Roblox Studio via computer use. Inspeção completa.
 - **B — Só ficheiros do projeto**: análise estática de cenas/prefabs (YAML Unity, `.rbxlx`, código) e preparação das ferramentas de validação e captura para o utilizador correr. **Não há validação visual** — dizer isso claramente.
 - **C — Capturas/vídeos enviados pelo utilizador**: análise das imagens (ver com a ferramenta de imagens; frames de vídeo com ffmpeg). Correções feitas no código/cena, validação pendente de novas capturas.
 Nunca afirmar ter visto o jogo a correr ou uma vista que não foi capturada.

@@ -5,7 +5,7 @@ description: "Usar para desenhar e construir backends e bases de dados de apps, 
 
 # Backend e bases de dados
 
-Adaptado em parte de supabase/agent-skills (supabase-postgres-best-practices, supabase; MIT, (c) 2026 Supabase), condensado e traduzido. As regras de Postgres valem para Postgres em qualquer lado. Consultas analíticas pontuais ficam com o plugin `data` (sql-queries); deploy e operação com `deploy-infraestrutura`; revisão de segurança com `revisao-codigo-seguranca`.
+Adaptado em parte de supabase/agent-skills (supabase-postgres-best-practices, supabase; MIT, (c) 2026 Supabase), condensado e traduzido. As regras de Postgres valem para Postgres em qualquer lado. Consultas analíticas pontuais ficam com o plugin `data` da Anthropic, se estiver instalado (sql-queries); deploy e operação com `deploy-infraestrutura`; revisão de segurança com `revisao-codigo-seguranca`.
 
 ## 1. Escolher a stack (o mais simples que serve)
 - **Postgres** por omissão (gerido: Supabase, Neon, Railway). **SQLite** para apps locais, protótipos e ferramentas de um só utilizador.

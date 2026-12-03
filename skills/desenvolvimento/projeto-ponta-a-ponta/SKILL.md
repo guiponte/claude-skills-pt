@@ -5,7 +5,7 @@ description: "Usar para construir uma app, jogo, site ou funcionalidade de ponta
 
 # Projeto de ponta a ponta
 
-Adaptado de obra/superpowers (brainstorming, writing-plans, executing-plans, test-driven-development, verification-before-completion). Licença MIT, (c) 2025 Jesse Vincent. Adaptado para a app Claude: sem worktrees, sem scripts locais, sem dependência de subagentes.
+Adaptado de obra/superpowers (brainstorming, writing-plans, executing-plans, test-driven-development, verification-before-completion). Licença MIT, (c) 2025 Jesse Vincent. Funciona na app Claude e no Claude Code: sem worktrees, sem scripts locais, sem dependência de subagentes.
 
 **Princípio:** pensar primeiro, depois executar o plano sem parar a meio, e só dizer "está feito" com provas.
 

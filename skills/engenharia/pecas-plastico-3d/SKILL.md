@@ -7,9 +7,10 @@ description: "Usar para modelar peças de plástico em CAD, prepará-las para mo
 
 Para peças **físicas** com dimensões reais. Assets visuais para jogos ficam com `blender-assets-3d`; custos e plano de negócio do produto ficam fora desta skill.
 
-## O que é possível (verificado)
-- **No ambiente de código**: CAD paramétrico em Python com **build123d** (OpenCascade): sólidos, furos, cascas (`offset`), ângulos de saída (`draft`), filetes, exportação **STEP** (para CAD/fabricantes) e **STL**; **trimesh** para verificar malhas (fechada/manifold, dimensões, volume) e medir espessuras de parede por raycast. Massa = volume × densidade do material. Pré-visualizações: importar o STL no Blender (`bpy`) e renderizar pequeno.
-- **Não disponível aqui**: SolidWorks, Fusion, Inventor, simulação de enchimento (Moldflow/Moldex3D), FEA a sério, slicers. O slicing (PrusaSlicer, OrcaSlicer, Bambu Studio, Cura) e a impressão fazem-se no PC do utilizador; tempos de impressão e gramas só vêm do slicer — não inventar. Com acesso ao computador, pode-se usar a CLI do slicer instalado.
+## O que é possível
+Verifica primeiro o que o teu ambiente tem (na app Claude, a sandbox de código; no Claude Code, o teu computador) — o que se segue foi verificado na sandbox da app Claude.
+- **Na sandbox ou num computador com Python**: CAD paramétrico em Python com **build123d** (OpenCascade): sólidos, furos, cascas (`offset`), ângulos de saída (`draft`), filetes, exportação **STEP** (para CAD/fabricantes) e **STL**; **trimesh** para verificar malhas (fechada/manifold, dimensões, volume) e medir espessuras de parede por raycast. Massa = volume × densidade do material. Pré-visualizações: importar o STL no Blender (`bpy`) e renderizar pequeno.
+- **Não disponível na sandbox**: SolidWorks, Fusion, Inventor, simulação de enchimento (Moldflow/Moldex3D), FEA a sério, slicers. O slicing (PrusaSlicer, OrcaSlicer, Bambu Studio, Cura) e a impressão fazem-se no PC do utilizador; tempos de impressão e gramas só vêm do slicer — não inventar. Com acesso ao computador, pode-se usar a CLI do slicer instalado.
 - Cálculos de engenharia (resistência de nervuras, encaixes snap-fit, tensões simples) são estimativas analíticas com pressupostos escritos; peças estruturais ou de segurança precisam de validação com protótipo e/ou engenheiro.
 
 ## 1. Requisitos (antes de modelar)

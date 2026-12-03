@@ -40,8 +40,8 @@ Inspirado em obra/superpowers (finishing-a-development-branch, using-git-worktre
 
 ## 5. Gestão do projeto
 - **Marcos** com objetivo verificável e data (ex.: "demo jogável para Next Fest"); cada marco dividido em **tarefas** de ≤ 1 dia com critério de "feito".
-- Quadro simples: Backlog → A seguir → Em curso (limite de 2–3) → Revisão → Feito. Para listas de tarefas com donos e datas, usar o artifact Tasks; para projetos no GitHub, Issues + Projects.
-- **Checkpoints** (como nos projetos do utilizador): cada checkpoint tem objetivo, entregáveis, testes e um `progress.md` atualizado no fim (feito, decisões, próximo passo) — é isso que permite retomar noutra sessão sem reconstruir contexto.
+- Quadro simples: Backlog → A seguir → Em curso (limite de 2–3) → Revisão → Feito. Para listas de tarefas com donos e datas, usar a ferramenta de tarefas da equipa (GitHub Projects, Trello, Linear...); para projetos no GitHub, Issues + Projects.
+- **Checkpoints** (projetos divididos em etapas): cada checkpoint tem objetivo, entregáveis, testes e um `progress.md` atualizado no fim (feito, decisões, próximo passo) — é isso que permite retomar noutra sessão sem reconstruir contexto.
 - Revisão semanal: o que saiu, o que bloqueou, o que se corta. Âmbito cresce → cortar antes de adiar a data.
 - Decisões técnicas registadas como ADR (`arquitetura-software`).
 
